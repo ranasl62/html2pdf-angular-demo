@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>html2pdf.js 0.14.0 - HTML String Demo</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        margin: 24px;
+      }
+
+      .actions {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+
+      button {
+        border: 0;
+        border-radius: 6px;
+        background: #2563eb;
+        color: #fff;
+        padding: 10px 14px;
+        cursor: pointer;
+      }
+
+      #status {
+        font-size: 14px;
+        color: #374151;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>html2pdf.js (v0.14.0) from HTML String</h1>
+    <p>
+      This demo builds HTML as a string, injects it into a hidden container, and
+      generates a PDF.
+    </p>
+
+    <div class="actions">
+      <button id="generateBtn" type="button">Generate PDF</button>
+      <span id="status">Idle</span>
+    </div>
+
+    <!-- html2pdf.js v0.14.0 -->
+    <script src="https://unpkg.com/html2pdf.js@0.14.0/dist/html2pdf.bundle.min.js"></script>
+    <script>
+      const statusEl = document.getElementById("status");
+      const generateBtn = document.getElementById("generateBtn");
+
+      // Inline SVG icon encoded as data URI for reliable background rendering.
+      const inlineIconDataUri =
+        "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Ccircle cx='36' cy='36' r='34' fill='%231d4ed8'/%3E%3Cpath d='M24 37l8 8 16-16' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E";
+
+      function buildHtmlString() {
+        return `
+          <div class="pdf-root">
+            <link rel="stylesheet" href="./styles.css" />
+
+            <style>
+              /* Internal CSS */
+              .pdf-root {
+                width: 800px;
+                color: #1f2937;
+                font-family: "Segoe UI", Arial, sans-serif;
+              }
+              .hero {
+                padding: 24px;
+                border-radius: 12px;
+                background-color: #eff6ff;
+                margin-bottom: 16px;
+              }
+              .badge {
+                display: inline-block;
+                background: #dbeafe;
+                color: #1e3a8a;
+                border-radius: 999px;
+                padding: 4px 12px;
+                font-size: 12px;
+                margin-bottom: 10px;
+              }
+            </style>
+
+            <div class="hero external-bg">
+              <div class="badge">external + internal + inline css</div>
+              <h2 style="margin: 0 0 8px; color: #111827;">
+                PDF from HTML string
+              </h2>
+              <p style="margin: 0; line-height: 1.6;">
+                This paragraph uses <strong>inline CSS</strong>. The card uses
+                <strong>internal CSS</strong>, and the layout helpers come from
+                <strong>external CSS</strong>.
+              </p>
+            </div>
+
+            <div class="row">
+              <div class="col icon-box" style="background-image: url('${inlineIconDataUri}');">
+                <h3 style="margin: 0 0 8px;">Inline Data-URI Background Icon</h3>
+                <p style="margin: 0;">
+                  This icon is embedded directly in CSS to avoid CORS issues.
+                </p>
+              </div>
+              <div class="col">
+                <h3 style="margin: 0 0 8px;">Notes</h3>
+                <ul style="margin: 0; padding-left: 18px;">
+                  <li>Source is an HTML string.</li>
+                  <li>Background images are included.</li>
+                  <li>PDF is generated with html2pdf.js v0.14.0.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      async function generatePdfFromHtmlString() {
+        statusEl.textContent = "Generating...";
+        generateBtn.disabled = true;
+
+        const container = document.createElement("div");
+        container.style.position = "fixed";
+        container.style.left = "-100000px";
+        container.style.top = "0";
+        container.innerHTML = buildHtmlString();
+        document.body.appendChild(container);
+
+        try {
+          const options = {
+            margin: 10,
+            filename: "html-string-example.pdf",
+            image: { type: "jpeg", quality: 0.98 },
+            html2canvas: {
+              scale: 2,
+              useCORS: true
+            },
+            jsPDF: {
+              unit: "mm",
+              format: "a4",
+              orientation: "portrait"
+            }
+          };
+
+          await html2pdf().set(options).from(container).save();
+          statusEl.textContent = "Done: html-string-example.pdf";
+        } catch (error) {
+          statusEl.textContent = "Failed. Check console.";
+          console.error("PDF generation failed:", error);
+        } finally {
+          container.remove();
+          generateBtn.disabled = false;
+        }
+      }
+
+      generateBtn.addEventListener("click", generatePdfFromHtmlString);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+.pdf-row {
+  display: flex;
+  gap: 12px;
+}
+
+.pdf-col {
+  flex: 1;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  padding: 14px;
+  min-height: 140px;
+  box-sizing: border-box;
+}
+
+.external-bg {
+  background-image:
+    linear-gradient(rgba(239, 246, 255, 0.9), rgba(239, 246, 255, 0.9)),
+    url("https://upload.wikimedia.org/wikipedia/commons/3/3f/Placeholder_view_vector.svg");
+  background-size: cover;
+  background-position: center;
+}
+
+.icon-box {
+  background-repeat: no-repeat;
+  background-position: right 12px top 12px;
+  background-size: 58px 58px;
+  padding-right: 84px;
+}

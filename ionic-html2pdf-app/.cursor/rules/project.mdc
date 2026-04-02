@@ -1,0 +1,14 @@
+---
+description: Ionic Angular project conventions
+globs:
+  - "src/**/*.ts"
+  - "src/**/*.html"
+  - "src/**/*.scss"
+alwaysApply: true
+---
+
+- Keep Ionic page components focused and small.
+- Prefer reusable services for shared business logic.
+- Use strict typing and explicit return types in TypeScript.
+- Validate user-facing inputs and handle errors gracefully.
+- Avoid placeholder code and TODO-only implementations.

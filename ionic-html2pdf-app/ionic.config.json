@@ -1,0 +1,7 @@
+{
+  "name": "ionic-html2pdf-app",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

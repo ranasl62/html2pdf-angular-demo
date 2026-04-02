@@ -1,0 +1,14 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>html2pdf.js 0.14.0 Demo</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-button expand="block" (click)="generatePdfFromString()">
+    Generate PDF from HTML string
+  </ion-button>
+  <ion-text color="medium">
+    <p>{{ status }}</p>
+  </ion-text>
+</ion-content>

@@ -1,0 +1,29 @@
+.row {
+  display: flex;
+  gap: 16px;
+}
+
+.col {
+  flex: 1;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  padding: 16px;
+  min-height: 150px;
+  box-sizing: border-box;
+}
+
+.icon-box {
+  background-repeat: no-repeat;
+  background-position: right 16px top 16px;
+  background-size: 64px 64px;
+  padding-right: 96px;
+}
+
+/* External background image example */
+.external-bg {
+  background-image:
+    linear-gradient(rgba(239, 246, 255, 0.88), rgba(239, 246, 255, 0.88)),
+    url("https://upload.wikimedia.org/wikipedia/commons/3/3f/Placeholder_view_vector.svg");
+  background-size: cover;
+  background-position: center;
+}

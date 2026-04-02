@@ -1,0 +1,22 @@
+.pdf-root {
+  width: 780px;
+  color: #1f2937;
+  font-family: Arial, sans-serif;
+  background: #ffffff;
+}
+
+.hero {
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+
+.badge {
+  display: inline-block;
+  background: #dbeafe;
+  color: #1e3a8a;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
